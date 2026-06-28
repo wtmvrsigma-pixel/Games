@@ -14,7 +14,6 @@
             margin: 0;
         }
         
-        /* Top Navigation Utilities */
         .utility-bar {
             display: flex;
             justify-content: space-between;
@@ -37,7 +36,6 @@
         }
         .panic-btn:hover { background: #ff6b81; }
 
-        /* Main Game Choice Buttons */
         .btn-container { 
             display: flex; 
             justify-content: center; 
@@ -67,7 +65,6 @@
             color: #0b0c10;
         }
         
-        /* Clean 16:9 Display Console */
         .game-wrapper {
             max-width: 900px;
             width: 95%;
@@ -93,27 +90,23 @@
 </head>
 <body>
 
-    <!-- Header bar with Title and Panic Button -->
     <div class="utility-bar">
         <h1>Bry's Unblocked Games</h1>
         <button class="panic-btn" onclick="panic()">Panic Button (Esc)</button>
     </div>
 
-    <!-- Navigation Control Menu -->
     <div class="btn-container">
-        <button class="game-btn active" onclick="loadGame('https://github.io', this)">Play Slope</button>
-        <button class="game-btn" onclick="loadGame('https://github.io', this)">Play Snake</button>
-        <button class="game-btn" onclick="loadGame('https://github.io', this)">Play Golf Orbit</button>
+        <!-- Replaced with iframe-friendly embedding links -->
+        <button class="game-btn active" onclick="loadGame('https://vercel.app', this)">Play Slope</button>
+        <button class="game-btn" onclick="loadGame('https://glitch.me', this)">Play Snake</button>
+        <button class="game-btn" onclick="loadGame('https://vercel.app', this)">Golf Orbit</button>
     </div>
 
-    <!-- Viewport Container Box -->
     <div class="game-wrapper">
-        <iframe id="console-screen" class="game-frame" src="https://github.io"></iframe>
+        <iframe id="console-screen" class="game-frame" src="https://vercel.app"></iframe>
     </div>
 
-    <!-- Interactive Interface Script -->
     <script>
-        // Swaps games and updates button focus styling
         function loadGame(url, buttonElement) {
             document.getElementById('console-screen').src = url;
             
@@ -124,12 +117,10 @@
             buttonElement.classList.add('active');
         }
 
-        // Emergency function redirects the active tab immediately
         function panic() {
             window.location.href = "https://google.com";
         }
 
-        // Activates panic mode if you press the 'Escape' key
         window.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 panic();
