@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bry's Unblocked Games</title>
+    <style>
+        body { 
+            background-color: #0b0c10; 
+            color: #c5c6c7; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            text-align: center; 
+            padding: 20px; 
+            margin: 0;
+        }
+        
+        /* Top Navigation Utilities */
+        .utility-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+            padding: 0 10px;
+        }
+        h1 { color: #66fcf1; margin: 0; text-shadow: 0 0 10px rgba(102, 252, 241, 0.3); font-size: 1.8rem; }
+        
+        .panic-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .panic-btn:hover { background: #ff6b81; }
+
+        /* Main Game Choice Buttons */
+        .btn-container { 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 12px; 
+            margin-bottom: 25px; 
+        }
+        .game-btn { 
+            background: #1f2833; 
+            color: #66fcf1; 
+            border: 2px solid #45f3ff; 
+            padding: 12px 24px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 1rem;
+            transition: all 0.2s ease-in-out;
+        }
+        .game-btn:hover { 
+            background: #66fcf1; 
+            color: #0b0c10; 
+            box-shadow: 0 0 15px rgba(102, 252, 241, 0.5);
+            transform: translateY(-2px);
+        }
+        .game-btn.active {
+            background: #66fcf1;
+            color: #0b0c10;
+        }
+        
+        /* Clean 16:9 Display Console */
+        .game-wrapper {
+            max-width: 900px;
+            width: 95%;
+            margin: 0 auto;
+            background: #151a21;
+            border: 3px solid #66fcf1;
+            border-radius: 12px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            position: relative;
+            padding-top: 56.25%; 
+        }
+        .game-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header bar with Title and Panic Button -->
+    <div class="utility-bar">
+        <h1>Bry's Unblocked Games</h1>
+        <button class="panic-btn" onclick="panic()">Panic Button (Esc)</button>
+    </div>
+
+    <!-- Navigation Control Menu -->
+    <div class="btn-container">
+        <button class="game-btn active" onclick="loadGame('https://github.io', this)">Play Slope</button>
+        <button class="game-btn" onclick="loadGame('https://github.io', this)">Play Snake</button>
+        <button class="game-btn" onclick="loadGame('https://github.io', this)">Play Golf Orbit</button>
+    </div>
+
+    <!-- Viewport Container Box -->
+    <div class="game-wrapper">
+        <iframe id="console-screen" class="game-frame" src="https://github.io"></iframe>
+    </div>
+
+    <!-- Interactive Interface Script -->
+    <script>
+        // Swaps games and updates button focus styling
+        function loadGame(url, buttonElement) {
+            document.getElementById('console-screen').src = url;
+            
+            let buttons = document.getElementsByClassName('game-btn');
+            for(let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            buttonElement.classList.add('active');
+        }
+
+        // Emergency function redirects the active tab immediately
+        function panic() {
+            window.location.href = "https://google.com";
+        }
+
+        // Activates panic mode if you press the 'Escape' key
+        window.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                panic();
+            }
+        });
+    </script>
+
+</body>
+</html>
